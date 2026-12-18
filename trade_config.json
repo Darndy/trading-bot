@@ -1,0 +1,22 @@
+{
+  "pairing_code": "95CE4F44",
+  "allowed_origins": [
+    "https://billowing-waterfall-98eb.godonudaniel.workers.dev",
+    "null"
+  ],
+  "bitget": {
+    "api_key": "bg_4ecd64d48fb35fb169961c65851722db",
+    "api_secret": "5b3433fd33ade8159ca9e85c4f5a62dbecf01ed39b16d047d4803ec06f1f2ec3",
+    "passphrase": "Winning2026Trading"
+  },
+  "hyperliquid": {
+    "account_address": "",
+    "api_wallet_private_key": ""
+  },
+  "limits": {
+    "max_leverage": 5,
+    "max_position_usd": 300,
+    "max_open_positions": 3,
+    "margin_mode": "isolated"
+  }
+}

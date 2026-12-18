@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NovaSignal Practice Site</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07090d; --bg2:#0d1118; --card:#121822; --line:#1f2733;
+    --text:#e8edf4; --muted:#8a96a8; --accent:#3ef0a4; --accent2:#4c8dff; --danger:#ff5d6c;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"JetBrains Mono",monospace;letter-spacing:.06em}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.05;font-weight:800;letter-spacing:-.03em}
+  h2{font-size:clamp(28px,4vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:10px 0 14px}
+  h3{font-size:19px;font-weight:700;margin-bottom:6px}
+  p.lead{color:var(--muted);font-size:18px;max-width:620px}
+  section{padding:96px 0;border-top:1px solid var(--line)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:.2s;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#04120b}
+  .btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--muted)}
+
+  /* Practice banner */
+  .practice{background:#2a1f00;color:#ffd166;text-align:center;font-size:13px;padding:7px 12px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(7,9,13,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+  .logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:block}
+  .links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .nav-right select{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13px}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:24px;cursor:pointer}
+  .mobile-menu{display:none;flex-direction:column;gap:16px;padding:16px 20px 22px;border-top:1px solid var(--line)}
+  .mobile-menu.open{display:flex}
+
+  /* Hero */
+  .hero{padding:80px 0 90px;border-top:0;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:700px;height:700px;background:radial-gradient(circle,rgba(62,240,164,.16),transparent 65%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;margin-bottom:22px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(62,240,164,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(62,240,164,0)}100%{box-shadow:0 0 0 0 rgba(62,240,164,0)}}
+  .hero p.lead{margin:20px 0 30px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .small{font-size:13px;color:var(--muted);margin-top:14px}
+  .ticks{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px;font-size:14px;color:var(--muted)}
+  .ticks span::before{content:"✓ ";color:var(--accent)}
+
+  /* Scanner card */
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .scan-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:14px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted);cursor:pointer;background:none}
+  .tab.active{background:rgba(62,240,164,.1);border-color:var(--accent);color:var(--accent)}
+  .scan-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .scan-head b{font-size:22px}
+  .price{font-size:20px;font-weight:700}
+  .chg{font-size:13px;margin-left:8px}
+  canvas{width:100%;height:220px;display:block}
+  .scan-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:10px}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s}
+  .card:hover{border-color:#2e3a4a;transform:translateY(-3px)}
+  .num{font-size:13px;color:var(--accent);margin-bottom:22px;display:block}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* Markets */
+  .markets-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+  .markets{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:40px}
+  .market{min-height:170px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#141c28,#0e131b)}
+  .market b{font-size:22px;display:block}
+  .market small{color:var(--muted)}
+
+  /* App section */
+  .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .phone{width:300px;margin:0 auto;background:#0b0f15;border:10px solid #1b222d;border-radius:44px;padding:18px 16px 14px;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+  .phone-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:16px}
+  .pill{font-size:10px;font-weight:700;background:rgba(62,240,164,.12);color:var(--accent);padding:3px 8px;border-radius:6px}
+  .signal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+  .signal .row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+  .signal .row b{color:var(--text)}
+  .phone-nav{display:flex;justify-content:space-around;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+  .phone-nav b{color:var(--accent)}
+  .checks{list-style:none;margin:24px 0 30px;display:grid;gap:12px}
+  .checks li::before{content:"✓";color:var(--accent);margin-right:10px;font-weight:700}
+
+  /* Testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .quote blockquote{font-size:19px;font-weight:600;margin:16px 0 12px}
+  .person{display:flex;align-items:center;gap:12px;margin-top:20px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2b3646,#1a212c);display:grid;place-items:center;font-weight:700;color:var(--muted)}
+  .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent2)}
+  .sample{font-size:11px;color:#ffd166;margin-top:6px}
+
+  /* Notes */
+  .notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+  .note{padding:34px}
+  .note .open{display:inline-block;margin-top:22px;color:var(--accent);font-weight:600}
+
+  /* FAQ */
+  .faq{max-width:820px;margin-top:40px}
+  details{border-bottom:1px solid var(--line);padding:22px 0}
+  summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-size:22px;transition:.2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin-top:12px}
+
+  /* CTA */
+  .cta{text-align:center;background:radial-gradient(ellipse at center,rgba(62,240,164,.12),transparent 60%)}
+  .cta p.lead{margin:0 auto 30px}
+  .risk{max-width:760px;margin:60px auto 0;padding:20px 24px;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:14px;text-align:left}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);padding:50px 0 30px;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:22px}
+  .foot-links a:hover{color:var(--text)}
+  .copy{margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    .links,.nav-right .hide-m{display:none}
+    .burger{display:block}
+    .hero-grid,.app-grid{grid-template-columns:1fr}
+    .steps,.markets{grid-template-columns:1fr 1fr}
+    .quotes{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    section{padding:70px 0}
+    .steps,.markets,.notes{grid-template-columns:1fr}
+    .phone{width:100%;max-width:300px}
+  }
+</style>
+</head>
+<body>
+
+<div class="practice">Private practice build. Brand, people and data are placeholders. Buttons don't connect to anything.</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo"><i></i>NovaSignal</a>
+    <nav class="links">
+      <a href="#how-it-works">How it works</a>
+      <a href="#markets">Markets</a>
+      <a href="signals.html" style="color:var(--accent)">Live signals</a>
+      <a href="#notes">Product updates</a>
+      <a href="#" onclick="return false">Pricing</a>
+      <a href="#notes">Blog</a>
+    </nav>
+    <div class="nav-right">
+      <select class="hide-m" aria-label="Language"><option>English</option><option>Español</option><option>Français</option></select>
+      <a href="#" class="btn btn-ghost hide-m" onclick="return false">Log in</a>
+      <a href="#cta" class="btn btn-primary hide-m">Start free trial</a>
+      <button class="burger" aria-label="Menu" onclick="document.getElementById('mm').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mm">
+    <a href="#how-it-works">How it works</a>
+    <a href="#markets">Markets</a>
+    <a href="signals.html">Live signals</a>
+    <a href="#notes">Product updates</a>
+    <a href="#notes">Blog</a>
+    <a href="#cta" class="btn btn-primary">Start free trial</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="live"><span class="dot"></span>NovaSignal Live</span>
+      <h1>Market insight,<br>right when it matters.</h1>
+      <p class="lead">NovaSignal reviews the market, lays out a structured trade idea and sends every alert and follow-up straight to you.</p>
+      <div class="cta-row">
+        <a href="#cta" class="btn btn-primary">Try it free for 3 days →</a>
+        <a href="signals.html" class="btn btn-ghost">View live signals</a>
+      </div>
+      <p class="small">No card needed to start.</p>
+      <div class="ticks"><span>One clear signal</span><span>Real-time updates</span><span>Full history</span></div>
+    </div>
+
+    <div class="scan reveal">
+      <div class="scan-top mono"><span>NOVASIGNAL · MARKET SCAN</span><span id="clock">--:--:--</span></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="scan-head">
+        <div><span class="mono" style="font-size:11px;color:var(--muted)">SCANNING</span><br><b id="sym">BTC</b></div>
+        <div style="text-align:right"><span class="price mono" id="px">—</span><span class="chg mono" id="chg"></span></div>
+      </div>
+      <canvas id="chart"></canvas>
+      <div class="scan-foot mono"><span>Demo data · not real prices</span><span id="count">01/05</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2>You don't hunt for setups.<br>They come to you.</h2>
+    <p class="lead">From first look to final exit, every idea follows the same four-step process.</p>
+    <div class="steps">
+      <div class="card reveal"><span class="num mono">01</span><h3>The asset is reviewed</h3><p>Trend, momentum and volatility are checked on the asset by itself.</p></div>
+      <div class="card reveal"><span class="num mono">02</span><h3>Context is checked</h3><p>Broader market strength, leaders and risk conditions are compared.</p></div>
+      <div class="card reveal"><span class="num mono">03</span><h3>The setup is sent</h3><p>Entry zone, targets, stop and time frame arrive together in one card.</p></div>
+      <div class="card reveal"><span class="num mono">04</span><h3>Follow-ups go live</h3><p>Target hits, stop moves and exit notes are pushed as the trade plays out.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section id="markets">
+  <div class="wrap">
+    <div class="markets-head">
+      <div>
+        <span class="eyebrow">One platform</span>
+        <h2>Beyond just crypto.</h2>
+        <p class="lead">Structured ideas across several kinds of markets.</p>
+      </div>
+      <a href="#" class="btn btn-ghost" onclick="return false">See plans →</a>
+    </div>
+    <div class="markets">
+      <div class="card market reveal"><span class="num mono">01</span><div><b>Crypto</b><small>Spot and futures</small></div></div>
+      <div class="card market reveal"><span class="num mono">02</span><div><b>Stocks</b><small>Major listings</small></div></div>
+      <div class="card market reveal"><span class="num mono">03</span><div><b>ETFs</b><small>Sector and index funds</small></div></div>
+      <div class="card market reveal"><span class="num mono">04</span><div><b>Commodities</b><small>Metals and energy</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app">
+  <div class="wrap app-grid">
+    <div class="phone reveal">
+      <div class="phone-top mono"><span>9:41</span><span class="pill">LIVE</span></div>
+      <div style="font-size:13px;color:var(--muted)">Good morning, Alex</div>
+      <div style="font-weight:700;font-size:18px;margin:4px 0 6px">Signal feed</div>
+      <div class="signal">
+        <div style="display:flex;justify-content:space-between"><b class="mono">DEMO/USDT</b><span class="pill">ACTIVE</span></div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">CRYPTO · SPOT</div>
+        <div class="row"><span>Entry</span><b class="mono">$1.20–$1.25</b></div>
+        <div class="row"><span>Current</span><b class="mono" style="color:var(--accent)">$1.31</b></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px">Hold while price stays above the stop zone.</div>
+      </div>
+      <div class="signal" style="opacity:.6">
+        <div style="display:flex;justify-content:space-between"><b class="mono">SAMPLE/USDT</b><span class="pill" style="background:#1b222d;color:var(--muted)">CLOSED</span></div>
+        <div class="row"><span>Result</span><b class="mono">Target 2 hit</b></div>
+      </div>
+      <div class="phone-nav"><b>Feed</b><span>History</span><span>Account</span></div>
+    </div>
+    <div>
+      <span class="eyebrow">Your app</span>
+      <h2>Everything in one place.</h2>
+      <p class="lead">Add it to your phone, get push alerts, open the full setup and follow every update without digging through chat threads.</p>
+      <ul class="checks">
+        <li>Alerts for new signals</li>
+        <li>Live target and stop updates</li>
+        <li>Open and closed trade history</li>
+        <li>Plan and billing status</li>
+      </ul>
+      <a href="#" class="btn btn-primary" onclick="return false">Open the app →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (placeholders) -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">User stories</span>
+    <h2>What users say.</h2>
+    <p class="lead">Swap these placeholder cards for real, verified feedback once you have it.</p>
+    <div class="quotes">
+      <div class="card quote reveal"><span class="tag mono">01 · Story title</span><blockquote>"Placeholder quote goes here."</blockquote><p>One or two lines describing the person's situation and how they used the product.</p><div class="person"><div class="avatar">A</div><div><b>Name Surname</b><br><small style="color:var(--muted)">Role or title</small></div></div><div class="sample">Sample content</div></div>
+      <div class="card quote reveal"><span class="tag mono">02 · Story title</span><blockquote>"Another placeholder quote."</blockquote><p>One or two lines describing the person's situation and how they used the product.</p><div class="person"><div class="avatar">B</div><div><b>Name Surname</b><br><small style="color:var(--muted)">Role or title</small></div></div><div class="sample">Sample content</div></div>
+      <div class="card quote reveal"><span class="tag mono">03 · Story title</span><blockquote>"A third placeholder quote."</blockquote><p>One or two lines describing the person's situation and how they used the product.</p><div class="person"><div class="avatar">C</div><div><b>Name Surname</b><br><small style="color:var(--muted)">Role or title</small></div></div><div class="sample">Sample content</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section id="notes">
+  <div class="wrap">
+    <span class="eyebrow">Notes</span>
+    <h2>Insights and updates.</h2>
+    <p class="lead">Learning material, platform notes and release announcements in one spot.</p>
+    <div class="notes">
+      <a href="#" class="card note reveal" onclick="return false"><span class="eyebrow">Blog</span><h3 style="font-size:24px;margin-top:10px">Market lessons</h3><p>Guides and trading notes to help you make clearer decisions.</p><span class="open">Read the blog →</span></a>
+      <a href="#" class="card note reveal" onclick="return false"><span class="eyebrow">Product updates</span><h3 style="font-size:24px;margin-top:10px">What's new</h3><p>New features, improvements and important announcements.</p><span class="open">See updates →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Questions</span>
+    <h2>Frequently asked.</h2>
+    <div class="faq">
+      <details><summary>What is NovaSignal?</summary><p>A placeholder market-insight app that sends structured trade ideas and follow-up alerts in one place.</p></details>
+      <details><summary>Does it place trades for me?</summary><p>No. It only shares information. You review it and make your own decisions.</p></details>
+      <details><summary>Which markets are covered?</summary><p>Crypto, stocks, ETFs and commodities in this demo layout.</p></details>
+      <details><summary>How does the free trial work?</summary><p>Describe your trial terms here.</p></details>
+      <details><summary>Are results guaranteed?</summary><p>No. Trading carries risk and outcomes are never guaranteed.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <span class="eyebrow">Three days free</span>
+    <h2>Trade with a clearer view.</h2>
+    <p class="lead">Every idea, update and result in one app.</p>
+    <a href="#" class="btn btn-primary" onclick="return false">Start your free trial →</a>
+    <div class="risk"><b style="color:var(--text)">Risk disclosure.</b> Trading involves risk. This site shares information, not guaranteed returns. Always manage your exposure carefully.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a href="#" class="logo"><i></i>NovaSignal</a><p style="margin-top:10px;max-width:320px">Placeholder tagline for your own brand.</p></div>
+      <div class="foot-links"><a href="#">Pricing</a><a href="#">Login</a><a href="#">Free trial</a><a href="#">Risk disclosure</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+    </div>
+    <div class="copy"><span>© 2026 NovaSignal (practice)</span><span>Your slogan here.</span></div>
+  </div>
+</footer>
+
+<script>
+  // Demo market scanner with fake random-walk data
+  const assets=[
+    {t:"Crypto",s:"BTC",p:64000},{t:"U.S. stocks",s:"STOCK",p:182},
+    {t:"ETFs",s:"INDEX",p:512},{t:"Commodities",s:"GOLD",p:2380},{t:"Forex",s:"EUR/USD",p:1.08}
+  ];
+  let idx=0,data=[];
+  const tabs=document.getElementById('tabs');
+  assets.forEach((a,i)=>{const b=document.createElement('button');b.className='tab mono';b.textContent=String(i+1).padStart(2,'0')+' '+a.t;b.onclick=()=>{idx=i;reset()};tabs.appendChild(b)});
+  const cv=document.getElementById('chart'),ctx=cv.getContext('2d');
+  function size(){const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio}
+  function reset(){
+    const a=assets[idx];data=[];let v=a.p;
+    for(let i=0;i<80;i++){v*=1+(Math.random()-.48)*.012;data.push(v)}
+    [...tabs.children].forEach((b,i)=>b.classList.toggle('active',i===idx));
+    document.getElementById('sym').textContent=a.s;
+    document.getElementById('count').textContent=String(idx+1).padStart(2,'0')+'/05';
+    draw();
+  }
+  function fmt(v){return v<10?v.toFixed(4):v.toLocaleString(undefined,{maximumFractionDigits:2})}
+  function draw(){
+    const w=cv.width,h=cv.height,min=Math.min(...data),max=Math.max(...data),pad=10*devicePixelRatio;
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle='#1f2733';ctx.lineWidth=1;
+    for(let i=1;i<4;i++){const y=h*i/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+    const up=data[data.length-1]>=data[0],col=up?'#3ef0a4':'#ff5d6c';
+    const pts=data.map((v,i)=>[i/(data.length-1)*w,pad+(1-(v-min)/(max-min||1))*(h-pad*2)]);
+    const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,up?'rgba(62,240,164,.25)':'rgba(255,93,108,.25)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.fillStyle=g;ctx.fill();
+    ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=col;ctx.lineWidth=2*devicePixelRatio;ctx.stroke();
+    const [lx,ly]=pts[pts.length-1];ctx.beginPath();ctx.arc(lx-3,ly,4*devicePixelRatio,0,7);ctx.fillStyle=col;ctx.fill();
+    const last=data[data.length-1],pct=(last/data[0]-1)*100;
+    document.getElementById('px').textContent=(assets[idx].s==='EUR/USD'?'':'$')+fmt(last);
+    const c=document.getElementById('chg');c.textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';c.style.color=col;
+  }
+  function tick(){let v=data[data.length-1]*(1+(Math.random()-.48)*.006);data.push(v);data.shift();draw()}
+  size();reset();
+  addEventListener('resize',()=>{size();draw()});
+  setInterval(tick,900);
+  setInterval(()=>{idx=(idx+1)%assets.length;reset()},7000);
+  setInterval(()=>document.getElementById('clock').textContent=new Date().toLocaleTimeString(),1000);
+
+  // Reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
